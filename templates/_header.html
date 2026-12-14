@@ -1,0 +1,62 @@
+{% set dashboard_href = url_for('index') if is_profile else '' %}
+    <header class="site-header">
+      <div class="header-content">
+        <a class="brand" href="{{ dashboard_href }}#dashboard">
+          <img
+            src="{{ url_for('static', filename='logo.svg') }}"
+            alt=""
+            width="33"
+            height="33"
+          />
+          <span>PinjamLab</span>
+        </a>
+        <nav aria-label="Navigasi utama">
+          <a href="{{ dashboard_href }}#dashboard"{% if not is_profile %} data-page="dashboard"{% endif %}>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use
+                href="{{ url_for('static', filename='icons.svg') }}#grid"
+              ></use>
+            </svg>
+            Dashboard
+          </a>
+          <a href="{{ dashboard_href }}#alat"{% if not is_profile %} data-page="alat"{% endif %}>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use
+                href="{{ url_for('static', filename='icons.svg') }}#box"
+              ></use>
+            </svg>
+            Data Alat
+          </a>
+          <a href="{{ dashboard_href }}#peminjam"{% if not is_profile %} data-page="peminjam"{% endif %}>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use
+                href="{{ url_for('static', filename='icons.svg') }}#users"
+              ></use>
+            </svg>
+            Data Peminjam
+          </a>
+          <a href="{{ dashboard_href }}#peminjaman"{% if not is_profile %} data-page="peminjaman"{% endif %}>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use
+                href="{{ url_for('static', filename='icons.svg') }}#clipboard"
+              ></use>
+            </svg>
+            Peminjaman
+          </a>
+          <a href="{{ url_for('profile') }}"{% if is_profile %} class="active" aria-current="page"{% endif %}>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="{{ url_for('static', filename='icons.svg') }}#users"></use>
+            </svg>
+            Profil Kelompok
+          </a>
+        </nav>
+        {% if not is_profile and signed_in %}
+        <button class="button secondary" id="logout-button" type="button">
+          <svg class="icon" aria-hidden="true" focusable="false">
+            <use href="{{ url_for('static', filename='icons.svg') }}#logout"></use>
+          </svg>
+          Keluar
+        </button>
+        {% endif %}
+      </div>
+    </header>

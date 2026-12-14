@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2358AD" />
+    <title>PinjamLab — Peminjaman Alat Laboratorium</title>
+    <link
+      rel="icon"
+      href="{{ url_for('static', filename='logo.svg') }}"
+      type="image/svg+xml"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body data-lab-time-zone="{{ lab_time_zone }}">
+    <a href="#main" class="skip-link">Lewati navigasi</a>
+    {% include '_header.html' %}
+    <main id="main" tabindex="-1">
+      <noscript><p>Aktifkan JavaScript untuk menggunakan PinjamLab.</p></noscript>
+      <div class="page-heading">
+        <div>
+          <h1 id="page-title">Dashboard</h1>
+          <p id="page-description" hidden></p>
+        </div>
+        <button class="button primary" id="add-button" type="button">
+          Tambah Peminjaman
+        </button>
+      </div>
+      <p class="loading-status" id="loading-status" role="status" hidden>
+        Memuat data…
+      </p>
+      <div id="load-error" class="error-banner" role="alert" hidden>
+        <span id="load-error-text"></span>
+        <button class="button secondary" type="button" id="retry-button">
+          Coba lagi
+        </button>
+      </div>
+      <section id="dashboard-section" aria-label="Ringkasan">
+        <div class="stats-grid" id="stats-grid"></div>
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Transaksi Terbaru</h2>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Transaksi terbaru">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Alat</th>
+                  <th scope="col">Peminjam</th>
+                  <th scope="col">Tanggal pinjam</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="recent-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+      <section class="panel" id="list-section" aria-label="Daftar data" hidden>
+        <div class="list-toolbar">
+          <div class="search-box">
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use
+                href="{{ url_for('static', filename='icons.svg') }}#search"
+              ></use>
+            </svg>
+            <input
+              id="search"
+              type="search"
+              autocomplete="off"
+              aria-label="Cari data"
+              placeholder="Cari data…"
+            />
+          </div>
+          <div class="filter-wrap">
+            <label class="sr-only" for="status-filter">Filter status</label>
+            <select id="status-filter">
+              <option value="">Semua status</option>
+            </select>
+          </div>
+          <span class="result-count" id="result-count" role="status"></span>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Daftar data">
+          <table>
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <dialog id="record-dialog" aria-labelledby="dialog-title">
+      <form id="record-form">
+        <div class="dialog-heading">
+          <h2 id="dialog-title">Tambah data</h2>
+          <button
+            type="button"
+            class="close-button"
+            id="close-dialog"
+            aria-label="Tutup"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use
+                href="{{ url_for('static', filename='icons.svg') }}#close"
+              ></use>
+            </svg>
+          </button>
+        </div>
+        <div id="form-fields" class="form-fields"></div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="button secondary" id="cancel-dialog">
+            Batal
+          </button>
+          <button type="submit" class="button primary" id="save-button">
+            Simpan
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="delete-dialog" aria-labelledby="delete-title">
+      <form id="delete-form">
+        <h2 id="delete-title">Hapus data ini?</h2>
+        <p id="delete-description"></p>
+        <p id="delete-error" class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="button secondary" id="cancel-delete">
+            Batal
+          </button>
+          <button type="submit" class="button danger" id="confirm-delete">
+            Hapus data
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

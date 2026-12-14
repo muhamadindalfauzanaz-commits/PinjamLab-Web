@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'Daftar' if register else 'Masuk' }} · PinjamLab</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='auth.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="{{ url_for('index') }}">
+        <img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="33" height="33">
+        PinjamLab
+      </a>
+    </div>
+  </header>
+  <main>
+      <section class="auth-content panel">
+        <h1>{{ 'Daftar Akun Petugas' if register else 'Masuk ke PinjamLab' }}</h1>
+        <p class="auth-description">
+          {{ 'Masukkan kode undangan dari pengelola laboratorium.' if register else 'Gunakan akun petugas laboratorium.' }}
+        </p>
+        {% if not register %}<p id="auth-success" class="auth-success" role="status" hidden>Akun berhasil dibuat. Silakan masuk.</p>{% endif %}
+        <form class="auth-form" id="auth-form" method="post" data-mode="{{ 'register' if register else 'login' }}">
+          {% if register %}
+          <label>Nama lengkap
+            <input name="name" autocomplete="name" maxlength="100" placeholder="Nama petugas" required>
+          </label>
+          {% endif %}
+          <label>Email
+            <input name="email" type="email" autocomplete="username" maxlength="120" placeholder="petugas@example.test" required>
+          </label>
+          <label>Kata sandi
+            <input name="password" type="password" minlength="8" maxlength="128" autocomplete="{{ 'new-password' if register else 'current-password' }}" placeholder="{{ 'Minimal 8 karakter' if register else 'Masukkan kata sandi' }}" required>
+          </label>
+          {% if register %}
+          <label>Konfirmasi kata sandi
+            <input name="confirmation" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Ulangi kata sandi" required>
+          </label>
+          <label>Kode undangan
+            <input name="invite" type="password" maxlength="128" autocomplete="off" placeholder="Kode dari pengelola" required>
+          </label>
+          {% endif %}
+          <label class="auth-toggle"><input type="checkbox" id="show-password"> Tampilkan kata sandi</label>
+          <p id="auth-error" class="auth-error" role="alert" hidden></p>
+          <button class="button primary" type="submit">{{ 'Daftar' if register else 'Masuk' }}</button>
+        </form>
+        <p class="auth-switch">
+          {% if register %}
+          Sudah memiliki akun? <a href="{{ url_for('login') }}">Masuk</a>
+          {% else %}
+          Belum memiliki akun? <a href="{{ url_for('register') }}">Daftar</a>
+          {% endif %}
+        </p>
+      </section>
+  </main>
+</body>
+</html>
